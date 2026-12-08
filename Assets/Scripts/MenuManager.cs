@@ -2,6 +2,7 @@ using System.Collections;
 using System.IO;
 using UnityEngine;
 using TMPro;
+using System.Collections.Generic;
 
 public class MenuManager : MonoBehaviour
 {
@@ -9,14 +10,18 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private TMP_InputField[] welcomeInputs;
     [SerializeField] private TextMeshProUGUI[] welcomeResponses;
     [SerializeField] private GameObject[] indexScreens;
+    [SerializeField] private TextMeshProUGUI createInfo;
+    [SerializeField] private TextMeshProUGUI numberHeader;
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject globalFade;
-    private SaveObject currentSave = new SaveObject();
+    [SerializeField] private FileManager fm;
+    public SaveObject currentSave = new SaveObject();
+    public bool skipInit;
     private string settingsPath;
     void Start()
     {
         settingsPath = Application.persistentDataPath + "/currentSave.save";
-        if(File.Exists(settingsPath))
+        if(File.Exists(settingsPath) || skipInit)
         {
             currentSave = JsonUtility.FromJson<SaveObject>(File.ReadAllText(settingsPath));
             StartCoroutine(Transition(0));
@@ -32,7 +37,10 @@ public class MenuManager : MonoBehaviour
     }
     public void BeginTour()
     {
-        
+        if(!fm.indexedFiles)
+        {
+            StartCoroutine(Transition(13));
+        }
     }
     public void OpenSettings()
     {
@@ -41,6 +49,12 @@ public class MenuManager : MonoBehaviour
     public void ExitGame()
     {
         
+    }
+    public void CreateGallery()
+    {
+        createInfo.text = "Our team was able to assemble a collection of " + fm.allImages.Count.ToString("N0") + " available works to display.";
+        numberHeader.text = "Number of works to use (Max. " + fm.allImages.Count.ToString("N0") + ")";
+        StartCoroutine(Transition(15));
     }
     private void SyncSettings()
     {
@@ -111,6 +125,9 @@ public class MenuManager : MonoBehaviour
             case 14:
                 StartCoroutine(Transition(12));
                 break;
+            case 15:
+                StartCoroutine(Transition(14));
+                break;
         }
     }
     IEnumerator Transition(int id)
@@ -172,10 +189,27 @@ public class MenuManager : MonoBehaviour
                 welcomeScreens[10].SetActive(false);
                 mainMenu.SetActive(true);
                 break;
+            case 13:
+                mainMenu.SetActive(false);
+                indexScreens[0].SetActive(true);
+                break;
+            case 14:
+                indexScreens[0].SetActive(false);
+                indexScreens[1].SetActive(true);
+                break;
+            case 15:
+                indexScreens[1].SetActive(false);
+                indexScreens[2].SetActive(true);
+                break;
         }
         yield return new WaitForSeconds(0.75f);
         globalFade.SetActive(false);
+        if(id==14)
+        {
+            fm.IndexFiles();
+        }
     }
+    [System.Serializable]
     public class SaveObject
     {
         public string playerName;
@@ -183,5 +217,8 @@ public class MenuManager : MonoBehaviour
         public bool rich;
         public bool sensitiveFiles;
         public bool jumpscares;
+        public bool indexedFiles;
+        public int galleryImageNum;
+        public List<string> filePaths;
     }
 }
