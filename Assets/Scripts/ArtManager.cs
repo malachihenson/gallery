@@ -11,7 +11,7 @@ public class ArtManager : MonoBehaviour
 {
     [SerializeField] private PlayerInput pi;
     [SerializeField] private GameObject artwork;
-    private List<string> allImagePaths = new List<string>();
+    public List<string> allImagePaths = new List<string>();
     private InputAction moveAction;
     public Vector2 moveValue;
     private SaveObject currentSave;
@@ -20,7 +20,9 @@ public class ArtManager : MonoBehaviour
     private Texture2D currentTexture;
     private Sprite currentSprite;
     private Rect spriteRect;
+    private Vector3 spritePos;
     public float pos;
+    public int pictureNum;
     void Start()
     {
         QualitySettings.vSyncCount = 2;
@@ -30,14 +32,38 @@ public class ArtManager : MonoBehaviour
         currentSave = JsonUtility.FromJson<SaveObject>(File.ReadAllText(savePath));
         numPictures = currentSave.galleryImageNum;
         allImagePaths = currentSave.filePaths;
-        SpawnPicture(Random.Range(0, 160));
+        while(allImagePaths.Count > numPictures)
+        {
+            allImagePaths.RemoveAt(allImagePaths.Count - 1);
+        }
+        int n = allImagePaths.Count;
+        while(n > 1)
+        {
+            n--;
+            int k = Random.Range(0, n + 1);
+            string value = allImagePaths[k];
+            allImagePaths[k] = allImagePaths[n];
+            allImagePaths[n] = value;
+        }
+        pictureNum = 0;
+        SpawnPicture(0, false);
     }
     void Update()
     {
         moveValue = moveAction.ReadValue<Vector2>();
         pos += moveValue.x * 5 * Time.deltaTime;
+        if(pos >= (pictureNum + 1) * 20)
+        {
+            pictureNum++;
+            SpawnPicture(pictureNum, false);
+        }
+        if(pos <= (pictureNum - 1) * 20)
+        {
+            pictureNum--;
+            SpawnPicture(pictureNum, true);
+        }
     }
-    private void SpawnPicture(int id)
+    private void SpawnPicture(int id, bool negative)
     {
         currentTexture = null;
         currentSprite = null;
@@ -47,11 +73,22 @@ public class ArtManager : MonoBehaviour
         currentTexture.LoadImage(fileData);
         spriteRect = new Rect(0.0f, 0.0f, currentTexture.width, currentTexture.height);
         currentSprite = Sprite.Create(currentTexture, spriteRect, new Vector2(0.5f, 0));
-        GameObject newPicture = Instantiate(artwork, new Vector3(0, -1.5f, -1), transform.rotation);
+        if(negative)
+        {
+            spritePos = new Vector3(-20, -1.5f, -1);
+        } else
+        {
+            spritePos = new Vector3(20, -1.5f, -1);
+        }
+        GameObject newPicture = Instantiate(artwork, spritePos, transform.rotation);
         if(currentTexture.height > 600)
         {
             newPicture.transform.localScale = new Vector3(0.5f, 0.5f, 1);
             newPicture.transform.GetChild(0).localScale = new Vector3(2, 2, 1);
+        } else if(currentTexture.height > 1000)
+        {
+            newPicture.transform.localScale = new Vector3(0.25f, 0.25f, 1);
+            newPicture.transform.GetChild(0).localScale = new Vector3(4, 4, 1);
         }
         newPicture.GetComponent<SpriteRenderer>().sprite = currentSprite;
         newPicture.transform.GetChild(0).GetChild(0).gameObject.GetComponent<TextMeshProUGUI>().text = "\"" + Path.GetFileName(allImagePaths[id]) + "\"";
