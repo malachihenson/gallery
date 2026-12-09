@@ -1,0 +1,18 @@
+using UnityEngine;
+
+public class ArtController : MonoBehaviour
+{
+    public ArtManager am;
+    private int moveSpeed = 5;
+    void Start()
+    {
+        
+    }
+    void Update()
+    {
+        if(am.moveValue.x != 0)
+        {
+            transform.Translate(new Vector3(am.moveValue.x * moveSpeed * Time.deltaTime, 0, 0));
+        }
+    }
+}
