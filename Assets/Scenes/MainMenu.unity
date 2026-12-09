@@ -1646,6 +1646,7 @@ MonoBehaviour:
   - {fileID: 1507703485}
   createInfo: {fileID: 306054109}
   numberHeader: {fileID: 1111677304}
+  usingCount: {fileID: 831506101}
   mainMenu: {fileID: 2066563583}
   globalFade: {fileID: 2043317322}
   fm: {fileID: 1679997561}
@@ -1656,8 +1657,9 @@ MonoBehaviour:
     sensitiveFiles: 0
     jumpscares: 0
     indexedFiles: 0
+    galleryImageNum: 0
     filePaths: []
-  skipInit: 1
+  skipInit: 0
 --- !u!4 &170274987
 Transform:
   m_ObjectHideFlags: 0
@@ -7490,7 +7492,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 15
+          m_IntArgument: 16
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -8064,6 +8066,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   indexedFiles: 0
   allImages: []
+  numImages: 0
   mm: {fileID: 170274986}
 --- !u!1 &1717977702
 GameObject:
@@ -10458,7 +10461,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2066563584
 RectTransform:
   m_ObjectHideFlags: 0

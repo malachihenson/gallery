@@ -2,10 +2,12 @@ using UnityEngine;
 using System;
 using System.IO;
 using System.Collections.Generic;
+using TMPro;
 public class FileManager : MonoBehaviour
 {
     public bool indexedFiles = false;
     public List<string> allImages = new List<string>();
+    public int numImages;
     [SerializeField] private MenuManager mm;
     void Start()
     {
@@ -19,7 +21,9 @@ public class FileManager : MonoBehaviour
     {
         string userPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         GetImages(userPath);
-        mm.CreateGallery();
+        numImages = allImages.Count;
+        indexedFiles = true;
+        mm.CreateGallery(true);
     }
     private void GetImages(string path)
     {

@@ -12,6 +12,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject[] indexScreens;
     [SerializeField] private TextMeshProUGUI createInfo;
     [SerializeField] private TextMeshProUGUI numberHeader;
+    [SerializeField] private TMP_InputField usingCount;
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject globalFade;
     [SerializeField] private FileManager fm;
@@ -28,6 +29,7 @@ public class MenuManager : MonoBehaviour
             SyncSettings();
         } else
         {
+            CreateNewFile();
             StartCoroutine(Transition(1));
         }
     }
@@ -40,6 +42,9 @@ public class MenuManager : MonoBehaviour
         if(!fm.indexedFiles)
         {
             StartCoroutine(Transition(13));
+        } else
+        {
+            CreateGallery(false);
         }
     }
     public void OpenSettings()
@@ -50,16 +55,43 @@ public class MenuManager : MonoBehaviour
     {
         
     }
-    public void CreateGallery()
+    public void CreateGallery(bool save)
     {
-        createInfo.text = "Our team was able to assemble a collection of " + fm.allImages.Count.ToString("N0") + " available works to display.";
-        numberHeader.text = "Number of works to use (Max. " + fm.allImages.Count.ToString("N0") + ")";
+        createInfo.text = "Our team was able to assemble a collection of " + fm.numImages.ToString("N0") + " available works to display.";
+        numberHeader.text = "Number of works to use (Max. " + fm.numImages.ToString("N0") + ")";
+        currentSave.indexedFiles = fm.indexedFiles;
+        currentSave.galleryImageNum = fm.numImages;
+        currentSave.filePaths = fm.allImages;
+        if(save)
+        {
+            SaveSettings();
+        }
         StartCoroutine(Transition(15));
+    }
+    private void CreateNewFile()
+    {
+        currentSave.playerName = "";
+        currentSave.musicPreference = 0;
+        currentSave.rich = false;
+        currentSave.sensitiveFiles = false;
+        currentSave.jumpscares = false;
+        currentSave.indexedFiles = false;
+        currentSave.galleryImageNum = 0;
+        currentSave.filePaths = new List<string>();
+        SyncSettings();
+        SaveSettings();
     }
     private void SyncSettings()
     {
-        currentSave = JsonUtility.FromJson<SaveObject>(File.ReadAllText(settingsPath));
-        //eventually update stuff from here
+        //eventually update the rest of the stuff from here
+        fm.indexedFiles = currentSave.indexedFiles;
+        fm.allImages = currentSave.filePaths;
+        fm.numImages = currentSave.filePaths.Count;
+    }
+    private void SaveSettings()
+    {
+        string json = JsonUtility.ToJson(currentSave);
+        File.WriteAllText(settingsPath, json);
     }
     public void SubmitButton(int id)
     {
@@ -71,6 +103,7 @@ public class MenuManager : MonoBehaviour
             case 1:
                 if(welcomeInputs[0].text.Length > 0)
                 {
+                    currentSave.playerName = welcomeInputs[0].text;
                     StartCoroutine(Transition(3));
                 }
                 break;
@@ -78,20 +111,20 @@ public class MenuManager : MonoBehaviour
                 StartCoroutine(Transition(4));
                 break;
             case 3:
-                //jazz music
+                currentSave.musicPreference = 0;
                 StartCoroutine(Transition(5));
                 break;
             case 4:
-                //classical music
+                currentSave.musicPreference = 1;
                 StartCoroutine(Transition(5));
                 break;
             case 5:
-                //rich
+                currentSave.rich = true;
                 welcomeResponses[0].text = "Splendid.";
                 StartCoroutine(Transition(6));
                 break;
             case 6:
-                //poor
+                currentSave.rich = false;
                 welcomeResponses[0].text = "This experience is only for those with a highly sophisticated palate. May I suggest the local playground instead for someone like you?";
                 StartCoroutine(Transition(6));
                 break;
@@ -99,12 +132,12 @@ public class MenuManager : MonoBehaviour
                 StartCoroutine(Transition(7));
                 break;
             case 8:
-                //sensitive files
+                currentSave.sensitiveFiles = true;
                 welcomeResponses[1].text = "Even better.";
                 StartCoroutine(Transition(8));
                 break;
             case 9:
-                //no sensitive files
+                currentSave.sensitiveFiles = false;
                 welcomeResponses[1].text = "Rather disappointing.";
                 StartCoroutine(Transition(8));
                 break;
@@ -112,21 +145,29 @@ public class MenuManager : MonoBehaviour
                 StartCoroutine(Transition(9));
                 break;
             case 11:
-                //yes jumpscares
+                currentSave.jumpscares = true;
                 StartCoroutine(Transition(10));
                 break;
             case 12:
-                //no jumpscares
+                currentSave.jumpscares = false;
                 StartCoroutine(Transition(10));
                 break;
             case 13:
                 StartCoroutine(Transition(11));
                 break;
             case 14:
+                SaveSettings();
                 StartCoroutine(Transition(12));
                 break;
             case 15:
                 StartCoroutine(Transition(14));
+                break;
+            case 16:
+                if(int.Parse(usingCount.text) > 0)
+                {
+                    currentSave.galleryImageNum = int.Parse(usingCount.text);
+                    StartCoroutine(Transition(16));
+                }
                 break;
         }
     }
@@ -198,8 +239,12 @@ public class MenuManager : MonoBehaviour
                 indexScreens[1].SetActive(true);
                 break;
             case 15:
+                mainMenu.SetActive(false);
                 indexScreens[1].SetActive(false);
                 indexScreens[2].SetActive(true);
+                break;
+            case 16:
+                indexScreens[2].SetActive(false);
                 break;
         }
         yield return new WaitForSeconds(0.75f);
