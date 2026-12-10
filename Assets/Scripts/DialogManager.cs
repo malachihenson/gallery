@@ -6,6 +6,7 @@ public class DialogManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI dialogText;
     [SerializeField] private GameObject dialogObject;
     [SerializeField] private AudioSource dialogSource;
+    [SerializeField] private AudioClip[] introLines;
     [SerializeField] private AudioClip[] dialogLines;
     [SerializeField] private Animator dialogTextAnim;
     [SerializeField] private ArtManager am;
@@ -15,6 +16,7 @@ public class DialogManager : MonoBehaviour
     private float endTime;
     private int talkStage = 0;
     private int currentId = 0;
+    private int soundId = 0;
     void Start()
     {
         dialogText.text = "";
@@ -24,7 +26,7 @@ public class DialogManager : MonoBehaviour
     {
         if(talkStage == 1 && Time.time >= startTime + 0.4f)
         {
-            //play sound
+            dialogSource.Play();
             talkStage++;
         } else if(talkStage == 2 && Time.time >= endTime)
         {
@@ -34,7 +36,7 @@ public class DialogManager : MonoBehaviour
         {
             dialogObject.SetActive(false);
             talkStage++;
-        } else if(talkStage == 4 && Time.time >= endTime + 3.0f)
+        } else if(talkStage == 4 && Time.time >= endTime + 1.5f)
         {
             talkStage = 0;
             switch(currentId)
@@ -64,6 +66,7 @@ public class DialogManager : MonoBehaviour
             case 0:
                 am.movementEnabled = false;
                 dialogText.text = "Greetings, and welcome to this esteemed gallery.";
+                soundId = 0;
                 break;
             case 1:
                 DateTime currentTime = DateTime.Now;
@@ -72,22 +75,28 @@ public class DialogManager : MonoBehaviour
                 if(currentHour > 1 && currentHour < 5)
                 {
                     hourName = "ungodly hour's";
+                    soundId = 1;
                 } else if(currentHour > 4 && currentHour < 12)
                 {
                     hourName = "morning's";
+                    soundId = 2;
                 } else if(currentHour > 11 && currentHour < 20)
                 {
                     hourName = "afternoon's";
+                    soundId = 3;
                 } else
                 {
                     hourName = "evening's";
+                    soundId = 4;
                 }
                 dialogText.text = "My name is Lawrence, and I will be your guide for this " + hourName + " tour.";
                 break;
             case 2:
                 dialogText.text = "The works in our current gallery were sourced by a mysterious individual whose name is not known.";
+                soundId = 5;
                 break;
             case 3:
+                soundId = 6;
                 dialogText.text = "If you are ready to begin our tour, please follow me to the right.";
                 break;
             //art comments start here
@@ -309,8 +318,17 @@ public class DialogManager : MonoBehaviour
                 break;
         }
         //eventually add sound length here
+        if(id < 4)
+        {
+            dialogSource.clip = introLines[soundId];
+            endTime = Time.time + dialogLines[soundId].length + 0.3f;
+        } else
+        {
+            soundId = id - 4;
+            dialogSource.clip = dialogLines[soundId];
+            endTime = Time.time + dialogLines[soundId].length + 0.3f;
+        }
         talkStage = 1;
         startTime = Time.time;
-        endTime = Time.time + 5.0f;
     }
 }

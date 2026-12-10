@@ -407,7 +407,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -507,7 +507,87 @@ MonoBehaviour:
   dialogText: {fileID: 2022286218}
   dialogObject: {fileID: 2022286216}
   dialogSource: {fileID: 1113463132}
-  dialogLines: []
+  introLines:
+  - {fileID: 8300000, guid: 626d5682663455d4bbce22b8faabba6a, type: 3}
+  - {fileID: 8300000, guid: a0434992720ccd342868babe63db34a4, type: 3}
+  - {fileID: 8300000, guid: 229e79b4e9018ad46b89473f0fb97da1, type: 3}
+  - {fileID: 8300000, guid: d34941206c20cce4680b95838182b36e, type: 3}
+  - {fileID: 8300000, guid: 0aaf7a02761146b46961e45650a382cb, type: 3}
+  - {fileID: 8300000, guid: 6a150e48d563df54f96aa37859f0a232, type: 3}
+  - {fileID: 8300000, guid: 066a4c55dc04fe44db08a64f52501958, type: 3}
+  dialogLines:
+  - {fileID: 8300000, guid: 9f6612987eefb0f4b8b3e62d40c40589, type: 3}
+  - {fileID: 8300000, guid: 612709e2eff37c44ba03d50dd47ff22a, type: 3}
+  - {fileID: 8300000, guid: 0a18c90ca00cce740bd0c0cc7b00435f, type: 3}
+  - {fileID: 8300000, guid: ed779a3677b61ab4cb24b70780d4e687, type: 3}
+  - {fileID: 8300000, guid: 72d7c614b5c916e4694278e6aa7e8927, type: 3}
+  - {fileID: 8300000, guid: f73546f599128fe498f7f0aafffd1882, type: 3}
+  - {fileID: 8300000, guid: 85d3f3bb8b22b2b44843a94ede30ff99, type: 3}
+  - {fileID: 8300000, guid: 4899cfb57fa2b4a41832bc63a0212504, type: 3}
+  - {fileID: 8300000, guid: 75a5d0c055a3c024c8856d22ac179ef9, type: 3}
+  - {fileID: 8300000, guid: 1429729e17e842a468d12c2981150d9d, type: 3}
+  - {fileID: 8300000, guid: 4f127017b52f7ff4c8c129ad317cac7b, type: 3}
+  - {fileID: 8300000, guid: 3109ac97a136b6441818fbffb5cee8d5, type: 3}
+  - {fileID: 8300000, guid: 11813313f566bd944817874b9e0ead22, type: 3}
+  - {fileID: 8300000, guid: 54eaece689f42d046b7faeae16e039a4, type: 3}
+  - {fileID: 8300000, guid: ae73764160c1cbf44b14d02bd9c61199, type: 3}
+  - {fileID: 8300000, guid: 8b843a337a003d24086b8e3c12a55fd7, type: 3}
+  - {fileID: 8300000, guid: 7b0d1eeb6cab4ea41b49f087aa14373d, type: 3}
+  - {fileID: 8300000, guid: 4487f04e7da8b1442b6f7b45055d4e61, type: 3}
+  - {fileID: 8300000, guid: 31e4037f1fce8604287cd55162ef577c, type: 3}
+  - {fileID: 8300000, guid: 26712931d5c8ca4438232f9111d29562, type: 3}
+  - {fileID: 8300000, guid: ce2a29ee5ccbfa0469a96e78a16537d7, type: 3}
+  - {fileID: 8300000, guid: 25e4fd513c5a75d4c8cb5ccac9bc9bb1, type: 3}
+  - {fileID: 8300000, guid: 79e0bf2ad917fdb4984fc60b40b70a11, type: 3}
+  - {fileID: 8300000, guid: 72210919fcbe0e34888ae9a81b998552, type: 3}
+  - {fileID: 8300000, guid: 0fb38ec89712b9647bf6f36f9f9608c1, type: 3}
+  - {fileID: 8300000, guid: a13dd4626cf390d47973af9e72803b6c, type: 3}
+  - {fileID: 8300000, guid: e0a4dfe7b4a1ebe4ba2f88bb79ac2c13, type: 3}
+  - {fileID: 8300000, guid: e185dda9ad27f344aac0e70821b55a8f, type: 3}
+  - {fileID: 8300000, guid: c3a39f8e971830448950d1d3ddc4db3a, type: 3}
+  - {fileID: 8300000, guid: 0992f92f8003ea7459ba425519f26e49, type: 3}
+  - {fileID: 8300000, guid: c9f9f0265379fd34d8cbd8df617eaa05, type: 3}
+  - {fileID: 8300000, guid: 1318db07937e55044bd5dd2d7be0377f, type: 3}
+  - {fileID: 8300000, guid: 93ce36e096a156842893b107eaea20f2, type: 3}
+  - {fileID: 8300000, guid: 5c357c5a71e30694984b81b510c075eb, type: 3}
+  - {fileID: 8300000, guid: 10222be6c14436348a2059d122e505c0, type: 3}
+  - {fileID: 8300000, guid: 57e58d26487b597439cb392b716aa887, type: 3}
+  - {fileID: 8300000, guid: 81aa392e32e5a0741817c2f9b80d1e9f, type: 3}
+  - {fileID: 8300000, guid: 64699cf045545c44594f8f01223ffedd, type: 3}
+  - {fileID: 8300000, guid: ffaee429f0fd85845a7835db80c570eb, type: 3}
+  - {fileID: 8300000, guid: d886d139f91f24e45a0b2d9ee9d9d9d7, type: 3}
+  - {fileID: 8300000, guid: 3a58f851c33d836428a84703fec2250e, type: 3}
+  - {fileID: 8300000, guid: 4652eddc94530bb499537f708a56b1a0, type: 3}
+  - {fileID: 8300000, guid: 3f511d538c0bdfe42a9bd5e3309d4195, type: 3}
+  - {fileID: 8300000, guid: 3d4eacab6edb0a84b8f7616e2691d7c6, type: 3}
+  - {fileID: 8300000, guid: 93ae11a9ba9caed459359a7362172f7d, type: 3}
+  - {fileID: 8300000, guid: 99ccfaef61a94e241ac2e8ac93ff917d, type: 3}
+  - {fileID: 8300000, guid: 3ecc49cc69538f04aba230ff1687a726, type: 3}
+  - {fileID: 8300000, guid: f3cfe0ec3dd228d4993ac869fe1f98d9, type: 3}
+  - {fileID: 8300000, guid: 52799997a79f750448503884e7a70bb7, type: 3}
+  - {fileID: 8300000, guid: aa77ee1df1b15684bb8c348ef3fea7a6, type: 3}
+  - {fileID: 8300000, guid: d4c43c125197d154084404689f84f142, type: 3}
+  - {fileID: 8300000, guid: 3f87607646647e3499dbfd4bac1b6833, type: 3}
+  - {fileID: 8300000, guid: 6d7ddde771988594bb070d0d870a780d, type: 3}
+  - {fileID: 8300000, guid: c88c8d7dc778e5a4ebe39549eae89c59, type: 3}
+  - {fileID: 8300000, guid: 424a45924b437d340888731ac2927cbc, type: 3}
+  - {fileID: 8300000, guid: 4bb333c5751764142b99730f0428b5f7, type: 3}
+  - {fileID: 8300000, guid: 2d05cfbeba4ec7f4e892c33f8fe1f139, type: 3}
+  - {fileID: 8300000, guid: 996b7ef18918d7046829305c0b2c4e7a, type: 3}
+  - {fileID: 8300000, guid: 2402bdf17c4cdec4db83b475f4344608, type: 3}
+  - {fileID: 8300000, guid: e33dce5446285dd4684ef5e291748d5f, type: 3}
+  - {fileID: 8300000, guid: f9cccbdc489f6e84895991479bb74bf2, type: 3}
+  - {fileID: 8300000, guid: f8df51a89ce571f4e9069b3e26bb3d01, type: 3}
+  - {fileID: 8300000, guid: 28726c82226acef4c829529fb8dd4961, type: 3}
+  - {fileID: 8300000, guid: 0c1ade8f7db15c441b13ac9ba406c8db, type: 3}
+  - {fileID: 8300000, guid: 05988282f3969b54dbcd965127212b5c, type: 3}
+  - {fileID: 8300000, guid: a4ba47b1cdeca784386fadefd58948f8, type: 3}
+  - {fileID: 8300000, guid: b1ddcfbfd3c19a74d97f663bd3532921, type: 3}
+  - {fileID: 8300000, guid: ac24cb6a68dc0694a9626e953b0be3df, type: 3}
+  - {fileID: 8300000, guid: 6deba257b2d8171418e2fd8e071e005d, type: 3}
+  - {fileID: 8300000, guid: b7f04cf4fd9a7ef498cd9e5211deaf8f, type: 3}
+  - {fileID: 8300000, guid: 94354e3880926404bbc04ac1d13c554f, type: 3}
+  - {fileID: 8300000, guid: 40e385edd2c817845a9d9be1dcbdf4d9, type: 3}
   dialogTextAnim: {fileID: 2022286222}
   am: {fileID: 2073972163}
   playerName: 
