@@ -1,6 +1,7 @@
 using System.Collections;
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections.Generic;
 
@@ -245,6 +246,7 @@ public class MenuManager : MonoBehaviour
                 break;
             case 16:
                 indexScreens[2].SetActive(false);
+                SceneManager.LoadScene("MainGame");
                 break;
         }
         yield return new WaitForSeconds(0.75f);
