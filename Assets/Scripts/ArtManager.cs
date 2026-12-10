@@ -25,6 +25,7 @@ public class ArtManager : MonoBehaviour
     public float pos;
     public int pictureNum;
     private int permNum;
+    public bool movementEnabled;
     void Start()
     {
         QualitySettings.vSyncCount = 2;
@@ -34,6 +35,7 @@ public class ArtManager : MonoBehaviour
         currentSave = JsonUtility.FromJson<SaveObject>(File.ReadAllText(savePath));
         numPictures = currentSave.galleryImageNum;
         allImagePaths = currentSave.filePaths;
+        dm.playerName = currentSave.playerName;
         while(allImagePaths.Count > numPictures)
         {
             allImagePaths.RemoveAt(allImagePaths.Count - 1);
@@ -54,17 +56,30 @@ public class ArtManager : MonoBehaviour
     }
     void Update()
     {
-        moveValue = moveAction.ReadValue<Vector2>();
+        if(movementEnabled)
+        {
+            moveValue = moveAction.ReadValue<Vector2>();
+        } else
+        {
+            moveValue = Vector3.zero;
+        }
+        if(pos < 0 && moveValue.x < 0)
+        {
+            moveValue.x = 0;
+        }
         pos += moveValue.x * 5 * Time.deltaTime;
-        if(pos >= (pictureNum + 1) * 20)
+        if(pos >= ((pictureNum + 1) * 20))
+        {
+            pictureNum++;
+            SpawnPicture(pictureNum, false);
+        }
+        if(pos >= ((pictureNum + 1) * 20) - 10)
         {
             if(permNum == pictureNum)
             {
                 permNum++;
-                Analyze(permNum);
+                Analyze();
             }
-            pictureNum++;
-            SpawnPicture(pictureNum, false);
         }
         if(pos <= (pictureNum - 1) * 20)
         {
@@ -72,9 +87,17 @@ public class ArtManager : MonoBehaviour
             SpawnPicture(pictureNum, true);
         }
     }
-    private void Analyze(int id)
+    private void Analyze()
     {
-        
+        int commentType = UnityEngine.Random.Range(0, 1);
+        if(permNum == 1)
+        {
+            commentType = 0;
+        }
+        if(commentType == 0)
+        {
+            dm.DialogLine(UnityEngine.Random.Range(4, 76));
+        }
     }
     private async void SpawnPicture(int id, bool negative)
     {
