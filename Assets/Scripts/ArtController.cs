@@ -3,6 +3,7 @@ using UnityEngine;
 public class ArtController : MonoBehaviour
 {
     public ArtManager am;
+    public bool destroyObj;
     private int moveSpeed = -5;
     void Start()
     {
@@ -16,7 +17,10 @@ public class ArtController : MonoBehaviour
         }
         if(transform.position.x < -40 || transform.position.x > 40)
         {
-            Destroy(gameObject);
+            if(destroyObj)
+            {
+                Destroy(gameObject);
+            }
         }
     }
 }

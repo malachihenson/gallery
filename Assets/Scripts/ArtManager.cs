@@ -3,8 +3,8 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
-using System;
 using System.Threading.Tasks;
+using System.Collections;
 
 
 public class ArtManager : MonoBehaviour
@@ -12,6 +12,9 @@ public class ArtManager : MonoBehaviour
     [SerializeField] private PlayerInput pi;
     [SerializeField] private GameObject artwork;
     [SerializeField] private DialogManager dm;
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioClip[] classicalMusic;
+    [SerializeField] private TextMeshProUGUI nameText;
     public List<string> allImagePaths = new List<string>();
     private InputAction moveAction;
     public Vector2 moveValue;
@@ -26,9 +29,9 @@ public class ArtManager : MonoBehaviour
     public int pictureNum;
     private int permNum;
     public bool movementEnabled;
+    private int currentSong;
     void Start()
     {
-        QualitySettings.vSyncCount = 2;
         pi.actions.FindActionMap("UI").Disable();
         moveAction = InputSystem.actions.FindAction("Move");
         savePath = Application.persistentDataPath + "/currentSave.save";
@@ -53,6 +56,9 @@ public class ArtManager : MonoBehaviour
         permNum = 0;
         SpawnPicture(0, false);
         dm.DialogLine(0);
+        musicSource.volume = currentSave.musicVolume * currentSave.masterVolume * 0.4f;
+        StartCoroutine(PlayMusic());
+        nameText.text = currentSave.playerName + "'s Gallery";
     }
     void Update()
     {
@@ -89,7 +95,7 @@ public class ArtManager : MonoBehaviour
     }
     private void Analyze()
     {
-        int commentType = UnityEngine.Random.Range(0, 1);
+        int commentType = UnityEngine.Random.Range(0, 3);
         if(permNum == 1)
         {
             commentType = 0;
@@ -123,6 +129,7 @@ public class ArtManager : MonoBehaviour
         newPicture.GetComponent<SpriteRenderer>().sprite = currentSprite;
         newPicture.transform.GetChild(0).GetChild(0).gameObject.GetComponent<TextMeshProUGUI>().text = "\"" + Path.GetFileName(allImagePaths[id]) + "\"";
         newPicture.GetComponent<ArtController>().am = gameObject.GetComponent<ArtManager>();
+        newPicture.GetComponent<ArtController>().destroyObj = true;
     }
     private Texture2D ResizeTexture(Texture2D source, int maxHeight)
     {
@@ -142,16 +149,28 @@ public class ArtManager : MonoBehaviour
         Destroy(source);
         return resized;
     }
+    IEnumerator PlayMusic()
+    {
+        currentSong = UnityEngine.Random.Range(0, classicalMusic.Length);
+        musicSource.clip = classicalMusic[currentSong];
+        musicSource.Play();
+        yield return new WaitForSeconds(classicalMusic[currentSong].length + 3.0f);
+        StartCoroutine(PlayMusic());
+    }
     [System.Serializable]
     public class SaveObject
     {
         public string playerName;
-        public int musicPreference;
         public bool rich;
         public bool sensitiveFiles;
         public bool jumpscares;
         public bool indexedFiles;
         public int galleryImageNum;
         public List<string> filePaths;
+        public bool fullScreen;
+        public bool vSync;
+        public float masterVolume;
+        public float musicVolume;
+        public float sfxVolume;
     }
 }

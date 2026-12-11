@@ -16,10 +16,17 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private TMP_InputField usingCount;
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject globalFade;
+    [SerializeField] private GameObject settingsObject;
     [SerializeField] private FileManager fm;
+    [SerializeField] private SettingsManager sm;
+    public AudioSource musicSource;
+    public AudioSource sfxSource;
+    [SerializeField] private AudioClip[] classicalMusic;
+    [SerializeField] private AudioClip[] soundEffects;
     public SaveObject currentSave = new SaveObject();
     public bool skipInit;
     private string settingsPath;
+    private int currentSong = -1;
     void Start()
     {
         settingsPath = Application.persistentDataPath + "/currentSave.save";
@@ -50,11 +57,11 @@ public class MenuManager : MonoBehaviour
     }
     public void OpenSettings()
     {
-        
+        StartCoroutine(Transition(17));
     }
     public void ExitGame()
     {
-        
+        Application.Quit();
     }
     public void CreateGallery(bool save)
     {
@@ -72,13 +79,17 @@ public class MenuManager : MonoBehaviour
     private void CreateNewFile()
     {
         currentSave.playerName = "";
-        currentSave.musicPreference = 0;
         currentSave.rich = false;
         currentSave.sensitiveFiles = false;
         currentSave.jumpscares = false;
         currentSave.indexedFiles = false;
         currentSave.galleryImageNum = 0;
         currentSave.filePaths = new List<string>();
+        currentSave.fullScreen = true;
+        currentSave.vSync = true;
+        currentSave.masterVolume = 1;
+        currentSave.musicVolume = 1;
+        currentSave.sfxVolume = 1;
         SyncSettings();
         SaveSettings();
     }
@@ -89,13 +100,15 @@ public class MenuManager : MonoBehaviour
         fm.allImages = currentSave.filePaths;
         fm.numImages = currentSave.filePaths.Count;
     }
-    private void SaveSettings()
+    public void SaveSettings()
     {
         string json = JsonUtility.ToJson(currentSave);
         File.WriteAllText(settingsPath, json);
     }
     public void SubmitButton(int id)
     {
+        sfxSource.clip = soundEffects[0];
+        sfxSource.Play();
         switch(id)
         {
             case 0:
@@ -110,14 +123,6 @@ public class MenuManager : MonoBehaviour
                 break;
             case 2:
                 StartCoroutine(Transition(4));
-                break;
-            case 3:
-                currentSave.musicPreference = 0;
-                StartCoroutine(Transition(5));
-                break;
-            case 4:
-                currentSave.musicPreference = 1;
-                StartCoroutine(Transition(5));
                 break;
             case 5:
                 currentSave.rich = true;
@@ -172,7 +177,7 @@ public class MenuManager : MonoBehaviour
                 break;
         }
     }
-    IEnumerator Transition(int id)
+    public IEnumerator Transition(int id)
     {
         globalFade.SetActive(true);
         globalFade.GetComponent<Animator>().ResetTrigger("Fade");
@@ -182,6 +187,7 @@ public class MenuManager : MonoBehaviour
         {
             case 0:
                 mainMenu.SetActive(true);
+                StartCoroutine(PlayMusic());
                 break;
             case 1:
                 welcomeScreens[0].SetActive(true);
@@ -197,10 +203,6 @@ public class MenuManager : MonoBehaviour
                 break;
             case 4:
                 welcomeScreens[2].SetActive(false);
-                welcomeScreens[3].SetActive(true);
-                break;
-            case 5:
-                welcomeScreens[3].SetActive(false);
                 welcomeScreens[4].SetActive(true);
                 break;
             case 6:
@@ -230,6 +232,7 @@ public class MenuManager : MonoBehaviour
             case 12:
                 welcomeScreens[10].SetActive(false);
                 mainMenu.SetActive(true);
+                StartCoroutine(PlayMusic());
                 break;
             case 13:
                 mainMenu.SetActive(false);
@@ -248,6 +251,14 @@ public class MenuManager : MonoBehaviour
                 indexScreens[2].SetActive(false);
                 SceneManager.LoadScene("MainGame");
                 break;
+            case 17:
+                mainMenu.SetActive(false);
+                sm.OpenSettings();
+                break;
+            case 18:
+                settingsObject.SetActive(false);
+                mainMenu.SetActive(true);
+                break;
         }
         yield return new WaitForSeconds(0.75f);
         globalFade.SetActive(false);
@@ -256,16 +267,28 @@ public class MenuManager : MonoBehaviour
             fm.IndexFiles();
         }
     }
+    IEnumerator PlayMusic()
+    {
+        currentSong = UnityEngine.Random.Range(0, classicalMusic.Length);
+        musicSource.clip = classicalMusic[currentSong];
+        musicSource.Play();
+        yield return new WaitForSeconds(classicalMusic[currentSong].length + 3.0f);
+        StartCoroutine(PlayMusic());
+    }
     [System.Serializable]
     public class SaveObject
     {
         public string playerName;
-        public int musicPreference;
         public bool rich;
         public bool sensitiveFiles;
         public bool jumpscares;
         public bool indexedFiles;
         public int galleryImageNum;
         public List<string> filePaths;
+        public bool fullScreen;
+        public bool vSync;
+        public float masterVolume;
+        public float musicVolume;
+        public float sfxVolume;
     }
 }
